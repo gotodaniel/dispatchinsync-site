@@ -69,19 +69,72 @@
 html:has(.dispatch .di-scene:has(>.ds4):not(.ds4-mast-in)){scrollbar-color:#fff #fff}
 html:has(.dispatch .di-scene:has(>.ds4):not(.ds4-mast-in))::-webkit-scrollbar,html:has(.dispatch .di-scene:has(>.ds4):not(.ds4-mast-in))::-webkit-scrollbar-thumb{background:#fff}
 
-/* Four beats of the approved opening. The completed logo stays while the scroll cue enters. */
-.ds4-splash-mark{width:clamp(39px,8.4vw,100px);position:relative;flex:none;animation:ds4-mark-place 3.96s linear both}
-.ds4-splash-mark img{display:block;width:100%;animation:ds4-mark-arrive 1.12s cubic-bezier(.19,1,.28,1) both}
-.ds4-splash-halo{position:absolute;inset:.10em;border:1px solid #ffae10;border-radius:50%;opacity:0;animation:ds4-halo 1.15s cubic-bezier(.15,.75,.25,1) .15s both}
-.ds4-splash-word{display:inline-flex;align-items:baseline}.ds4-splash-word>*{display:inline-block;animation:ds4-word-arrive var(--ds4-enter-total) linear var(--ds4-enter-at) both}
-.ds4-splash-dispatch{--ds4-enter-at:1.23s;--ds4-enter-total:2.73s;--ds4-splash-start:-.045em}
-.ds4-splash-in{--ds4-enter-at:1.93s;--ds4-enter-total:2.03s;--ds4-splash-start:.15em}
-.ds4-splash-sync{--ds4-enter-at:2.62s;--ds4-enter-total:1.34s;--ds4-splash-start:.35em}
+/* The pieces keep moving toward the same contact beat. The assembled mark absorbs the impulse as a single unit. */
+.ds4-white-logo{animation:ds4-lock-impact .64s linear 3.73s both;transform-origin:50% 54%}
+.ds4-splash-mark{width:clamp(39px,8.4vw,100px);position:relative;flex:none;animation:ds4-mark-flow 3.73s linear both}
+.ds4-splash-mark img{display:block;width:100%;animation:ds4-symbol-appear .96s cubic-bezier(.23,.74,.31,1) both}
+.ds4-splash-halo{position:absolute;inset:.08em;border:1px solid #ffae10;border-radius:50%;pointer-events:none;opacity:0;animation:ds4-lock-ring .73s cubic-bezier(.13,.62,.28,1) 3.74s both}
+.ds4-splash-word{display:inline-flex;align-items:baseline}
+.ds4-splash-word>*{display:inline-block;animation:ds4-piece-flow var(--ds4-duration) linear var(--ds4-delay) both}
+.ds4-splash-dispatch{--ds4-delay:.92s;--ds4-duration:2.81s;--ds4-x:.30em;--ds4-y:.42em;--ds4-carry:.16em;--ds4-approach:.09em}
+.ds4-splash-in{--ds4-delay:1.66s;--ds4-duration:2.07s;--ds4-x:.60em;--ds4-y:-.31em;--ds4-carry:.36em;--ds4-approach:.19em}
+.ds4-splash-sync{--ds4-delay:2.36s;--ds4-duration:1.37s;--ds4-x:.94em;--ds4-y:.28em;--ds4-carry:.51em;--ds4-approach:.28em}
 .ds4 .ds4-white .ds4-scroll-cue{animation:ds4-cue-appear .85s cubic-bezier(.18,.72,.29,1) 4.77s both}
 .ds4 .ds4-white .ds4-scroll-cue:focus{animation:none;opacity:1}
-@keyframes ds4-mark-arrive{0%{opacity:0;transform:translateY(.28em) rotate(-10deg) scale(.62);clip-path:inset(0 100% 0 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
-@keyframes ds4-halo{0%{opacity:0;transform:scale(.6)}25%{opacity:.62}100%{opacity:0;transform:scale(1.9)}}
-@keyframes ds4-mark-place{0%,26%{transform:translateX(4.2em);animation-timing-function:cubic-bezier(.22,.81,.29,1)}40%,79%{transform:translateX(-.22em);animation-timing-function:cubic-bezier(.3,.7,.2,1)}100%{transform:none}}
-@keyframes ds4-word-arrive{0%{opacity:0;transform:translate(var(--ds4-splash-start),.42em) skewY(5deg);clip-path:inset(100% 0 0 0);animation-timing-function:cubic-bezier(.19,1,.28,1)}33%,58%{opacity:1;transform:translate(var(--ds4-splash-start),0);clip-path:inset(0);animation-timing-function:cubic-bezier(.3,.8,.2,1)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes ds4-symbol-appear{from{opacity:0;transform:translateY(.18em) rotate(-7deg) scale(.75)}to{opacity:1;transform:none}}
+@keyframes ds4-mark-flow{
+ 0%{transform:translateX(3.92em);animation-timing-function:cubic-bezier(.27,.08,.45,.8)}
+ 43%{transform:translateX(.75em);animation-timing-function:cubic-bezier(.15,.1,.77,.65)}
+ 74%{transform:translateX(.45em);animation-timing-function:cubic-bezier(.41,.04,.68,.44)}
+ 100%{transform:none}
+}
+@keyframes ds4-piece-flow{
+ 0%{opacity:0;transform:translate(var(--ds4-x),var(--ds4-y)) scale(.95);animation-timing-function:cubic-bezier(.17,.45,.32,.83)}
+ 39%{opacity:1;transform:translate(var(--ds4-carry),0);animation-timing-function:cubic-bezier(.24,.25,.8,.72)}
+ 72%{opacity:1;transform:translateX(var(--ds4-approach));animation-timing-function:cubic-bezier(.29,.12,.68,.62)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes ds4-lock-impact{
+ 0%{transform:none;animation-timing-function:cubic-bezier(.12,.48,.48,1)}
+ 17%{transform:scale(.974,1.012);animation-timing-function:cubic-bezier(.24,.6,.31,1)}
+ 46%{transform:scale(1.009,.997);animation-timing-function:cubic-bezier(.2,.65,.35,1)}
+ 73%{transform:scale(.998,1.001);animation-timing-function:ease-out}
+ 100%{transform:none}
+}
+@keyframes ds4-lock-ring{0%{opacity:0;transform:scale(.9)}22%{opacity:.46}100%{opacity:0;transform:scale(1.65)}}
 @keyframes ds4-cue-appear{0%{opacity:0;transform:translate(-50%,12px)}100%{opacity:1;transform:translate(-50%,0)}}
-@media(prefers-reduced-motion:reduce){.ds4-splash-mark,.ds4-splash-mark img,.ds4-splash-halo,.ds4-splash-word>*,.ds4 .ds4-white .ds4-scroll-cue{animation:none}}
+@media(prefers-reduced-motion:reduce){.ds4-white-logo,.ds4-splash-mark,.ds4-splash-mark img,.ds4-splash-halo,.ds4-splash-word>*,.ds4 .ds4-white .ds4-scroll-cue{animation:none}}
+
+/* Keep the white-to-dark handoff full width, rather than exposing a thin strip of the first panel. The other wipes are unchanged. */
+.ds4-goto-motion #ds4-scene-1{clip-path:none;-webkit-clip-path:none;opacity:0;will-change:opacity;transition:opacity .54s cubic-bezier(.43,.04,.22,1)}
+.ds4-goto-motion #ds4-scene-1.ds4-revealed{clip-path:none;-webkit-clip-path:none;opacity:1}
+.dispatch .di-scene.ds4-mast-in:has(>.ds4-goto-motion)>.di-mast{transition-delay:.19s,.19s}
+@media(prefers-reduced-motion:reduce){.ds4-goto-motion #ds4-scene-1,.dispatch .di-scene.ds4-mast-in:has(>.ds4-goto-motion)>.di-mast{transition:none}}
+
+/* A definite pull into contact, a quick compression, and one fading ripple. */
+.ds4-white-logo{animation-duration:.72s}
+.ds4-splash-halo{inset:.035em;border-width:2px;animation-duration:.67s}
+.ds4-splash-halo::after{content:"";position:absolute;inset:-.105em;border:1px solid #ffae10;border-radius:50%;opacity:.60}
+.ds4-splash-dispatch{--ds4-delay:1.20s;--ds4-duration:2.53s;--ds4-x:.42em;--ds4-carry:.26em;--ds4-approach:.19em}
+.ds4-splash-in{--ds4-approach:.31em}
+.ds4-splash-sync{--ds4-approach:.64em}
+@keyframes ds4-mark-flow{
+ 0%{transform:translateX(3.92em);animation-timing-function:cubic-bezier(.26,.07,.34,.92)}
+ 35%{transform:translateX(.78em);animation-timing-function:cubic-bezier(.18,.13,.83,.72)}
+ 81%{transform:translateX(.55em);animation-timing-function:cubic-bezier(.56,.05,.8,.46)}
+ 100%{transform:none}
+}
+@keyframes ds4-piece-flow{
+ 0%{opacity:0;transform:translate(var(--ds4-x),var(--ds4-y)) scale(.95);animation-timing-function:cubic-bezier(.17,.45,.32,.83)}
+ 39%{opacity:1;transform:translate(var(--ds4-carry),0);animation-timing-function:cubic-bezier(.24,.25,.8,.72)}
+ 81%{opacity:1;transform:translateX(var(--ds4-approach));animation-timing-function:cubic-bezier(.55,.05,.8,.43)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes ds4-lock-impact{
+ 0%{transform:none;animation-timing-function:cubic-bezier(.13,.55,.38,1)}
+ 13%{transform:scale(.919,1.043);animation-timing-function:cubic-bezier(.22,.69,.35,1)}
+ 37%{transform:scale(1.032,.985);animation-timing-function:cubic-bezier(.23,.62,.44,1)}
+ 65%{transform:scale(.995,1.003);animation-timing-function:ease-out}
+ 100%{transform:none}
+}
+@keyframes ds4-lock-ring{0%{opacity:0;transform:scale(.81)}17%{opacity:.76}54%{opacity:.27}100%{opacity:0;transform:scale(1.86)}}
