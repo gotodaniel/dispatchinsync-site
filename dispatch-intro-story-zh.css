@@ -6,16 +6,16 @@
 /* Distinct scene backdrops, with the same UI image and orange action in both languages. */
 .ds4-scene{--scene-bg:#2d2925;--scene-ink:#f5f0e6;--scene-sub:#e5dbce;--scene-note:#e0d5c6;--scene-shadow:#181613;--screen-opacity:.84;background:var(--scene-bg);border-bottom-color:color-mix(in srgb,var(--scene-ink) 18%,transparent)}
 .ds4-scene:nth-of-type(even){background:var(--scene-bg)}
-#ds4-scene-1{--scene-bg:#111110;--scene-ink:#f5f0e6;--scene-sub:#d3ccbd;--scene-note:#e3daca;--scene-shadow:#111110;--screen-opacity:.58}
-#ds4-scene-3{--scene-bg:#f5f0e6;--scene-ink:#19160f;--scene-sub:#3f3630;--scene-note:#4d4438;--scene-shadow:#66534a;--screen-opacity:.45}
-#ds4-scene-4{--scene-bg:#ffae10;--scene-ink:#19160f;--scene-sub:#2e2315;--scene-note:#302316;--scene-shadow:#573216;--screen-opacity:.53}
+.ds4 .ds4-feature-quote{--scene-bg:#111110;--scene-ink:#f5f0e6;--scene-sub:#d3ccbd;--scene-note:#e3daca;--scene-shadow:#111110;--screen-opacity:.58}
+.ds4 .ds4-feature-flight{--scene-bg:#f5f0e6;--scene-ink:#19160f;--scene-sub:#3f3630;--scene-note:#4d4438;--scene-shadow:#66534a;--screen-opacity:.45}
+.ds4 .ds4-feature-backup{--scene-bg:#ffae10;--scene-ink:#19160f;--scene-sub:#2e2315;--scene-note:#302316;--scene-shadow:#573216;--screen-opacity:.53}
 .ds4-scene .ds4-back img{opacity:var(--screen-opacity);box-shadow:0 22px 75px color-mix(in srgb,var(--scene-shadow) 48%,transparent)}
 .ds4-scene .ds4-wash{background:linear-gradient(0deg,var(--scene-bg),transparent 21%,transparent 76%,var(--scene-bg)),radial-gradient(ellipse 66% 55% at 50% 46%,var(--scene-bg) 16%,color-mix(in srgb,var(--scene-bg) 96%,transparent) 47%,color-mix(in srgb,var(--scene-bg) 36%,transparent) 84%,transparent 100%)}
 .ds4-scene .ds4-center :is(h1,h2){color:var(--scene-ink);text-shadow:0 2px 24px color-mix(in srgb,var(--scene-bg) 92%,transparent)}
 .ds4-scene .ds4-text{color:var(--scene-sub)}
 .ds4-scene :is(.ds4-index,.ds4-foot p){color:var(--scene-note)}
 .ds4-scene .ds4-center :focus-visible{outline-color:var(--scene-ink)}
-#ds4-scene-3 .ds4-orange{border-color:#766039}
+.ds4 .ds4-feature-flight .ds4-orange{border-color:#766039}
 @media(max-width:700px){.ds4-scene .ds4-wash{background:linear-gradient(0deg,var(--scene-bg),transparent 23%,transparent 85%,var(--scene-bg)),radial-gradient(ellipse 100% 51% at 50% 47%,var(--scene-bg) 18%,color-mix(in srgb,var(--scene-bg) 96%,transparent) 48%,color-mix(in srgb,var(--scene-bg) 42%,transparent) 85%,transparent 100%)}}
 .ds4{--base:#2d2925;--darker:#111110;--orange:#ffae10;--light:#f5f0e6;--soft:#d3ccbd}
 .ds4 .ds4-brand{color:#fff}.ds4 .ds4-brand b{color:#ff8c1a}
@@ -24,9 +24,9 @@
 .ds4 .ds4-show{background:#211e1aea;color:#f5f0e6;border-color:#aa9d89}.ds4 .ds4-show:hover{background:#3c342b}
 .ds4-screenshot{background:#191816;border-color:#777165}.ds4-screenshot figcaption,.ds4-end button{color:#d3ccbd}
 .ds4-nav ol{background:#ede6d8;color:#111110}.ds4-nav li+li,.ds4-nav li:nth-child(n+3){border-color:#c4bbab}.ds4-nav button[aria-current=step]{background:#faf5e9}.ds4-nav button span{color:#514939}
-#ds4-scene-4 .ds4-orange{background:#19160f;color:#f5f0e6}#ds4-scene-4 .ds4-orange:hover{background:#3c342b}
-#ds4-scene-4 .ds4-show{background:#ffae10;color:#19160f;border-color:#48300e}#ds4-scene-4 .ds4-show:hover{background:#ffc249}
-#ds4-scene-4 .ds4-index span:first-child{background:#19160f;color:#ffae10}
+.ds4 .ds4-feature-backup .ds4-orange{background:#19160f;color:#f5f0e6}.ds4 .ds4-feature-backup .ds4-orange:hover{background:#3c342b}
+.ds4 .ds4-feature-backup .ds4-show{background:#ffae10;color:#19160f;border-color:#48300e}.ds4 .ds4-feature-backup .ds4-show:hover{background:#ffc249}
+.ds4 .ds4-feature-backup .ds4-index span:first-child{background:#19160f;color:#ffae10}
 
 .ds4-phrase{display:inline-block;white-space:nowrap}
 
