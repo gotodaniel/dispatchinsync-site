@@ -138,3 +138,6 @@ html:has(.dispatch .di-scene:has(>.ds4):not(.ds4-mast-in))::-webkit-scrollbar,ht
  100%{transform:none}
 }
 @keyframes ds4-lock-ring{0%{opacity:0;transform:scale(.81)}17%{opacity:.76}54%{opacity:.27}100%{opacity:0;transform:scale(1.86)}}
+
+/* Finish the last panel into the dark masthead before it becomes a detached strip. */
+.dispatch #ds4-scene-4::after{content:"";position:absolute;inset:0;background:#111110;pointer-events:none;z-index:8;opacity:var(--ds4-handoff-cover,0)}
