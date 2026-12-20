@@ -8,3 +8,6 @@ h2{font-size:22px;letter-spacing:-.032em;line-height:1.28;margin:0}.context,.not
 .trap{position:absolute;top:auto;left:-9999px;width:1px;height:1px;opacity:0}.form-error{font-size:13px;color:#ffc4b3}button[disabled]{cursor:wait;opacity:.75}.receipt-code{display:block;font-weight:750;font-size:.95em;overflow-wrap:anywhere}
 
 #privacy{border-top:1px solid var(--line);margin:16px 0 14px;padding-top:12px;font-size:13px;color:var(--quiet)}#privacy p{margin:0 0 .55em}#privacy h3{margin:0 0 5px;color:var(--ink);font-size:14px}#privacy a{color:var(--ink);overflow-wrap:anywhere;text-underline-offset:3px}
+
+.mast nav a{white-space:nowrap}@media(max-width:460px){.mast nav{gap:2px}.mast nav a{padding-inline:3px}}
+@media(max-width:375px){.mast{flex-wrap:wrap;justify-content:space-between;gap:0;padding-block:7px}.mast .brand{flex-basis:100%;min-height:30px}.mast nav{gap:4px}}
