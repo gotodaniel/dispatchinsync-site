@@ -1,0 +1,17 @@
+.dispatch .di-micro-price{position:relative;display:inline-flex;white-space:nowrap;align-items:baseline}
+.dispatch .di-micro-digit{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.04em;line-height:1.04em;margin-bottom:-.04em}
+.dispatch .di-micro-digit>span{display:block;animation:diMicroTurn 390ms cubic-bezier(.18,.74,.19,1) backwards;animation-delay:var(--wait,0ms)}
+@keyframes diMicroTurn{from{transform:translateY(90%);opacity:.12}to{transform:translateY(0);opacity:1}}
+.dispatch .di-micro-glyph{width:14px;height:14px;margin-inline-end:.36em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;animation:diMicroStatus 240ms ease-out both;color:#ffae10}
+.dispatch .di-micro-confirm path{stroke-dasharray:22;stroke-dashoffset:22;animation:diMicroCheck 360ms cubic-bezier(.23,.71,.27,1) 65ms forwards}
+@keyframes diMicroStatus{from{opacity:0;transform:translateY(2px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes diMicroCheck{to{stroke-dashoffset:0}}
+.dispatch #dispatch-state{position:relative}
+.dispatch #dispatch-state[data-di-micro-loading]>.di-state{visibility:hidden}
+.dispatch .di-micro-skeleton{position:absolute;inset:0;pointer-events:none;display:grid;align-content:start;gap:12px;margin-top:2px;overflow:hidden}
+.dispatch .di-micro-skeleton>span,.dispatch .di-micro-skeleton b{display:block;height:10px;background:#282827;border-radius:4px;overflow:hidden;position:relative}
+.dispatch .di-micro-skeleton>span:nth-child(1){width:27%;height:8px}.dispatch .di-micro-skeleton>span:nth-child(2){width:71%;height:26px}.dispatch .di-micro-skeleton>span:nth-child(3){width:92%;height:9px}.dispatch .di-micro-skeleton>span:nth-child(4){width:66%;height:9px}
+.dispatch .di-micro-skeleton>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:5px}.dispatch .di-micro-skeleton b{width:76%;height:11px}
+.dispatch .di-micro-skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,transparent 10%,#d8d9d31b 50%,transparent 90%);transform:translateX(-120%);animation:diMicroWait 580ms ease-out 1;pointer-events:none}
+@keyframes diMicroWait{to{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.dispatch .di-micro-digit>span,.dispatch .di-micro-glyph,.dispatch .di-micro-confirm path,.dispatch .di-micro-skeleton::after{animation:none;stroke-dashoffset:0}}
